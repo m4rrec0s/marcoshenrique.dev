@@ -4,7 +4,7 @@ export const site = {
   name: "Marcos Araújo",
   fullName: "Marcos Henrique Araújo",
   role: "Desenvolvedor Full Stack",
-  url: "https://marcoshenrique.dev",
+  url: "https://marcoshenrique-dev.vercel.app",
   email: "riquecrft@gmail.com",
   resumeUrl:
     "https://docs.google.com/document/d/1jgOX7m6fNqQdnEX_oa3ZQ2Roki2sdK_9/edit?usp=drive_link&ouid=101988238188647654288&rtpof=true&sd=true",

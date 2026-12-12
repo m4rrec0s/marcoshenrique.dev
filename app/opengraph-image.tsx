@@ -40,7 +40,7 @@ export default async function OpengraphImage() {
               color: "rgba(242,236,228,0.6)",
             }}
           >
-            marcoshenrique.dev
+            marcoshenrique-dev.vercel.app
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div
