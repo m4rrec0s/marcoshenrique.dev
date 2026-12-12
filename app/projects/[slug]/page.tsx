@@ -1,18 +1,35 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, GithubIcon } from "lucide-react";
-import { getProjectBySlug } from "../../_actions/projects";
+import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
+import { getProjectBySlug, getProjects } from "../../_actions/projects";
 import ProjectTechnologies from "../../_components/technologies";
+import FooterSection from "../../_components/footer-section";
 
-interface ProjectDetailsPageProps {
-  params: { slug: string };
+type ProjectDetailsPageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+export async function generateStaticParams() {
+  const response = await getProjects();
+  return (response.data ?? []).map((project) => ({ slug: project.slug }));
 }
 
-export default async function ProjectDetailsPage({
-  params,
-}: ProjectDetailsPageProps) {
-  const { slug } = params;
+export async function generateMetadata({ params }: ProjectDetailsPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const response = await getProjectBySlug(slug);
+  if (!response.success || !response.data) return { title: "Projeto não encontrado" };
+  const project = response.data;
+  return {
+    title: project.name,
+    description: project.description,
+    openGraph: project.images[0] ? { images: [{ url: project.images[0] }] } : undefined,
+  };
+}
+
+export default async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
+  const { slug } = await params;
   const response = await getProjectBySlug(slug);
 
   if (!response.success || !response.data) {
@@ -20,105 +37,114 @@ export default async function ProjectDetailsPage({
   }
 
   const project = response.data;
+  const [cover, ...gallery] = project.images;
+  const inProgress = project.status === "In Progress";
 
   return (
-    <main className="min-h-screen bg-neutral-950 px-4 py-10 text-white sm:px-8 lg:px-12">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8">
-        <Link
-          href="/projects"
-          className="inline-flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-white"
-        >
-          <ArrowLeft size={16} />
-          Voltar para projetos
-        </Link>
+    <>
+      <main id="main" className="min-h-screen bg-ink text-paper">
+        <div className="mx-auto w-full max-w-7xl px-5 pb-24 pt-10 sm:px-8 sm:pt-14 lg:px-12">
+          <Link
+            href="/#projects"
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-white/15 pl-3 pr-4 text-[13px] font-medium text-paper/75 transition-colors hover:border-white/40 hover:text-paper"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Voltar aos projetos
+          </Link>
 
-        <section className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="space-y-4">
-            <p className="text-xs uppercase tracking-[0.4em] text-gray-400">
-              {project.category}
-            </p>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-              {project.name}
-            </h1>
-            <p className="max-w-3xl text-base leading-8 text-gray-300">
-              {project.description}
-            </p>
-
-            <div className="flex flex-wrap gap-3 pt-2">
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-gray-200 transition-colors hover:bg-white/10"
-                >
-                  <GithubIcon size={16} />
-                  GitHub
-                </a>
-              )}
+          <header className="reveal-up mt-14 grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper/50">{project.category}</p>
+              <h1 className="mt-5 text-[clamp(2.5rem,7vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.035em]">
+                {project.name}
+              </h1>
+            </div>
+            <div className="flex flex-wrap gap-3 lg:justify-end">
               {project.project && (
                 <a
                   href={project.project}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-colors hover:opacity-90"
+                  className="group inline-flex h-12 items-center gap-2 rounded-full bg-paper px-6 text-sm font-semibold text-ink transition-transform duration-300 hover:scale-[1.03]"
                 >
-                  <ExternalLink size={16} />
-                  Live Demo
+                  Ver em produção
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
+                </a>
+              )}
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 items-center gap-2 rounded-full border border-white/20 px-6 text-sm font-semibold transition-colors hover:border-white/50 hover:bg-white/[0.06]"
+                >
+                  <Github className="h-4 w-4" strokeWidth={1.75} />
+                  Código
                 </a>
               )}
             </div>
-          </div>
+          </header>
 
-          <div className="overflow-hidden rounded-[28px] border border-white/10 bg-white/5 shadow-2xl shadow-black/30 backdrop-blur-xl">
-            <Image
-              src={project.images[0] || "/banner.svg"}
-              alt={project.name}
-              width={1200}
-              height={800}
-              priority
-              className="h-full w-full object-cover"
-            />
-          </div>
-        </section>
-
-        <section className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
-            <p className="text-xs uppercase tracking-[0.3em] text-gray-400">
-              Status
-            </p>
-            <p className="mt-3 text-lg font-semibold">{project.status}</p>
-          </div>
-
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
-            <p className="text-xs uppercase tracking-[0.3em] text-gray-400">
-              Tecnologias
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <ProjectTechnologies technologies={project.technologies} />
+          {cover && (
+            <div
+              className="reveal-up relative mt-12 aspect-[16/10] overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03]"
+              style={{ ["--delay" as string]: "150ms" }}
+            >
+              <Image
+                src={cover}
+                alt={`Tela principal do projeto ${project.name}`}
+                fill
+                priority
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                className="object-cover object-top"
+              />
             </div>
-          </div>
-        </section>
+          )}
 
-        {project.images.length > 1 && (
-          <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {project.images.slice(1).map((image, index) => (
-              <div
-                key={`${project.slug}-${index}`}
-                className="overflow-hidden rounded-3xl border border-white/10 bg-white/5"
-              >
-                <Image
-                  src={image}
-                  alt={`${project.name} screenshot ${index + 2}`}
-                  width={900}
-                  height={700}
-                  className="h-72 w-full object-cover"
-                />
+          <section className="mt-16 grid gap-12 border-t border-white/10 pt-12 lg:grid-cols-[0.8fr_1.2fr]">
+            <dl className="grid grid-cols-2 gap-8 self-start lg:grid-cols-1">
+              <div>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-paper/40">Status</dt>
+                <dd className={`mt-2 text-sm font-semibold ${inProgress ? "text-amber-300" : "text-emerald-300"}`}>
+                  {inProgress ? "Em andamento" : "Concluído"}
+                </dd>
               </div>
-            ))}
+              <div>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-paper/40">Categoria</dt>
+                <dd className="mt-2 text-sm font-semibold">{project.category}</dd>
+              </div>
+            </dl>
+            <div>
+              <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-paper/40">Sobre o projeto</h2>
+              <p className="mt-4 text-pretty text-lg leading-relaxed text-paper/75 sm:text-xl">{project.description}</p>
+              <h2 className="mt-10 font-mono text-[10px] uppercase tracking-[0.22em] text-paper/40">Tecnologias</h2>
+              <div className="mt-4">
+                <ProjectTechnologies technologies={project.technologies} size="md" />
+              </div>
+            </div>
           </section>
-        )}
-      </div>
-    </main>
+
+          {gallery.length > 0 && (
+            <section aria-label="Galeria" className="mt-20 grid gap-4 sm:grid-cols-2">
+              {gallery.map((image, index) => (
+                <div
+                  key={`${project.slug}-${index}`}
+                  className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] first:sm:col-span-2"
+                >
+                  <Image
+                    src={image}
+                    alt={`${project.name}, tela ${index + 2}`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+              ))}
+            </section>
+          )}
+        </div>
+      </main>
+      <FooterSection />
+    </>
   );
 }

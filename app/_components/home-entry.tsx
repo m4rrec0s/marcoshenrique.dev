@@ -1,92 +1,191 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import TypingText from "./ui/typing-text";
-import { ChevronDown } from "lucide-react";
+import { Github, Linkedin, Instagram, Mail } from "lucide-react";
+
+const socialLinks = [
+  {
+    name: "GitHub",
+    icon: Github,
+    url: "https://github.com/m4rrec0s",
+  },
+  {
+    name: "LinkedIn",
+    icon: Linkedin,
+    url: "https://linkedin.com/in/marcos-henrique-araujo",
+  },
+  {
+    name: "Instagram",
+    icon: Instagram,
+    url: "https://instagram.com/marcos_henrique_eu",
+  },
+  {
+    name: "Email",
+    icon: Mail,
+    url: "mailto:riquecrft@gmail.com",
+  },
+];
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const imageVariants = {
+  hidden: { opacity: 0, x: 60 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.3 },
+  },
+};
 
 export default function HomeEntry() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -120]);
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="relative isolate flex min-h-screen w-full overflow-hidden scroll-mt-24"
+      className="relative isolate flex h-[100svh] w-full overflow-hidden"
     >
-      <div className="absolute sm:left-5 sm:top-5 z-10 bottom-5 right-5">
-        <Image
-          src="/logo_marcos.svg"
-          alt=""
-          priority
-          width={60}
-          height={60}
-          quality={100}
-          className="object-contain object-right-top"
-        />
-      </div>
-      <div className="absolute inset-0 pointer-events-none">
-        <Image
-          src="/banner.svg"
-          alt=""
-          aria-hidden
-          fill
-          priority
-          sizes="100vw"
-          quality={100}
-          className="object-cover object-[88%_center] sm:object-[80%_center] lg:object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-transparent dark:via-background/75" />
-      </div>
+      {/* Social icons - Left edge */}
+      <motion.div
+        className="absolute left-6 top-1/2 z-20 hidden -translate-y-1/2 flex-col gap-6 lg:flex"
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.8, delay: 0.6 }}
+      >
+        {socialLinks.map((link) => (
+          <motion.a
+            key={link.name}
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={link.name}
+            className="group flex h-11 w-11 items-center justify-center border border-white/15 text-white/60 transition-all hover:border-white/40 hover:text-white"
+            whileHover={{ scale: 1.08, y: -2 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <link.icon className="h-[18px] w-[18px]" strokeWidth={1.5} />
+          </motion.a>
+        ))}
+      </motion.div>
 
-      <div className="relative z-10 flex w-full max-w-7xl mx-auto items-center px-4 py-16 sm:px-8 lg:px-12">
-        <div className="flex w-full max-w-2xl flex-col items-start text-left">
-          <h1 className="text-4xl sm:text-5xl font-bold text-neutral-900 dark:text-white">
-            Marcos Araújo
-          </h1>
+      {/* Background - Full black with gradient overlay */}
+      <div className="absolute inset-0 z-0 bg-[#0a0a0a]" />
 
-          <div className="mt-2">
-            <h2 className="text-lg sm:text-xl">
-              <TypingText
-                text="Desenvolvedor Full Stack"
-                typingSpeed={80}
-                delay={800}
-                className="text-neutral-700 dark:text-neutral-300"
-              />
-            </h2>
-          </div>
+      {/* Portrait image - Right side */}
+      <motion.div
+        className="absolute inset-y-0 right-0 z-0 w-full md:w-[60%] lg:w-[55%]"
+        variants={imageVariants}
+        initial="hidden"
+        animate="visible"
+        style={{ y: imageY }}
+      >
+        <div className="relative h-full w-full">
+          <Image
+            src="/banner.svg"
+            alt=""
+            aria-hidden
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, 60vw"
+            quality={100}
+            className="object-cover object-right grayscale"
+            style={{ filter: "grayscale(100%) contrast(1.1)" }}
+          />
+          {/* Gradient overlay from left to blend with black background */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/80 via-30% to-transparent md:via-transparent" />
+        </div>
+      </motion.div>
 
-          <p className="mt-6 max-w-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
-            Marcos Henrique Araújo é um desenvolvedor full stack com experiência
-            em tecnologias como Next.js, React, TypeScript, Node e várias outras
-            stacks. Ele é apaixonado por tecnologia, inovação e a satisfação do
-            usuário, sempre buscando aprender e se aprimorar.
-          </p>
+      {/* Content - Left side */}
+      <motion.div
+        style={{ y: contentY, opacity: contentOpacity }}
+        className="relative z-10 mx-auto flex h-full w-full max-w-7xl items-center px-6 sm:px-8 lg:px-16"
+      >
+        <motion.div
+          className="flex max-w-2xl flex-col items-start"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          {/* Small label */}
+          <motion.span
+            variants={itemVariants}
+            className="inline-block border border-white/20 px-3 py-1.5 text-[10px] font-light uppercase tracking-[0.35em] text-white/70"
+          >
+            Full Stack Developer
+          </motion.span>
 
-          <div className="mt-8 space-x-2">
+          {/* Main title */}
+          <motion.h1
+            variants={itemVariants}
+            className="mt-8 text-5xl font-bold uppercase leading-[0.95] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl"
+          >
+            Marcos
+            <br />
+            Araújo
+          </motion.h1>
+
+          {/* Description */}
+          <motion.p
+            variants={itemVariants}
+            className="mt-8 max-w-md text-sm font-light leading-relaxed text-white/60 sm:text-base"
+          >
+            Desenvolvedor full stack com experiência em Next.js, React,
+            TypeScript, Node e várias outras stacks. Apaixonado por tecnologia,
+            inovação e a satisfação do usuário.
+          </motion.p>
+
+          {/* CTA Buttons */}
+          <motion.div
+            variants={itemVariants}
+            className="mt-10 flex flex-wrap gap-4"
+          >
             <Link
               href="https://docs.google.com/document/d/1jgOX7m6fNqQdnEX_oa3ZQ2Roki2sdK_9/edit?usp=drive_link&ouid=101988238188647654288&rtpof=true&sd=true"
-              className="text-xs inline-block rounded-lg border px-5 py-2.5 font-medium text-white transition hover:opacity-80 dark:border-white dark:text-white"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex min-h-[52px] items-center border border-white/30 px-8 text-[11px] font-light uppercase tracking-[0.25em] text-white transition-all hover:border-white hover:bg-white hover:text-black"
             >
-              Ver meu currículo →
+              Ver Currículo
             </Link>
             <Link
-              href="/contact"
-              className="text-xs inline-block rounded-lg bg-black px-5 py-2.5 font-medium text-white transition hover:opacity-80 dark:bg-white dark:text-black"
+              href="#contact"
+              className="group inline-flex min-h-[52px] items-center border border-white/30 px-8 text-[11px] font-light uppercase tracking-[0.25em] text-white transition-all hover:border-white hover:bg-white hover:text-black"
             >
-              Vamos conversar →
+              Vamos Conversar
             </Link>
-          </div>
-        </div>
-      </div>
-
-      <motion.a
-        href="#about"
-        className="absolute bottom-8 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-white/10 px-5 py-3 text-sm font-medium text-white shadow-lg shadow-black/30 backdrop-blur-xl transition-colors hover:bg-white/20"
-        animate={{ y: [0, -6, 0] }}
-        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <ChevronDown size={16} />
-        Veja mais
-      </motion.a>
+          </motion.div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

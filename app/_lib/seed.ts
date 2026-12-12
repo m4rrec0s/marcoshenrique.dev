@@ -2,9 +2,9 @@ export const seedProjects = [
   {
     name: "LNA-Doceria",
     slug: "lna-doceria",
-    category: "E-commerce",
+    category: "Loja online",
     description:
-      "Aplicação Full-Stack para uma doceria, desenvolvida utilizando o framework Next.js no frontend e Node.js com express no backend.",
+      "Loja online de uma doceria, com catálogo de doces e pedidos pelo site.",
     images: [
       "https://6c8fb3gvzm.ufs.sh/f/BhegMacQdV7x0LsbZUQRmWT6HUGOv8iP0NnVLKt7oMhrDEYq",
       "https://6c8fb3gvzm.ufs.sh/f/BhegMacQdV7xD42E3j1TkldOxniDSwmXAE8QRLK6UrY3q9vs",
@@ -29,9 +29,9 @@ export const seedProjects = [
   {
     name: "Rise Worship",
     slug: "rise-worship",
-    category: "Music Management Application",
+    category: "Plataforma",
     description:
-      "O Rise Worship é uma plataforma web desenvolvida em Next.js com TypeScript que foi criada especialmente para equipes de louvor e músicos cristãos. A aplicação permite organizar e gerenciar repertórios musicais de forma colaborativa, facilitando a preparação de cultos e eventos religiosos através de um sistema de grupos, músicas e setlists.",
+      "Ajuda equipes de louvor a organizar músicas e repertórios para cultos e eventos.",
     status: "Completed",
     images: [
       "https://6c8fb3gvzm.ufs.sh/f/BhegMacQdV7xZqBNQ4riV7fu156c9tSmEYwIngrzsC2R4dep",
@@ -55,9 +55,9 @@ export const seedProjects = [
   {
     name: "A²DN FITNESS",
     slug: "aadn-fitness",
-    category: "Presentation website",
+    category: "Site institucional",
     description:
-      "O projeto é um site de apresentação para uma academia, desenvolvido utilizando o framework Next.js.",
+      "Site de apresentação de uma academia.",
     images: [
       "https://6c8fb3gvzm.ufs.sh/f/BhegMacQdV7xmFLPaSUM5KxGBZ9knzPeApvS23lbcCNWquIt",
       "https://6c8fb3gvzm.ufs.sh/f/BhegMacQdV7x6hcEvopN8fuSIwAyMtVlakG9WErLCDYi21Un",
@@ -73,9 +73,9 @@ export const seedProjects = [
   {
     name: "MH food",
     slug: "mh-food",
-    category: "Food Delivery Application",
+    category: "Delivery",
     description:
-      "O projeto é uma aplicação web para um serviço de entrega de comida, desenvolvida utilizando o framework Next.js.",
+      "Aplicativo de pedidos de comida.",
     images: [
       "https://6c8fb3gvzm.ufs.sh/f/BhegMacQdV7xJACzI3wKkcPR2sETG0gZ5vIaBb8QpyHNt7Yd",
       "https://utfs.io/f/93d839e0-1605-4683-b726-f8ac3c2c2c4f-z8uvbx.png",
@@ -100,9 +100,9 @@ export const seedProjects = [
   {
     name: "TrackEquip",
     slug: "track-equip",
-    category: "Equipment Tracking Application",
+    category: "Sistema web",
     description:
-      "O projeto é uma aplicação web para rastreamento de equipamentos. Inclui busca de equipamentos, visualização de detalhes e status dos equipamentos.",
+      "Sistema para controlar equipamentos e acompanhar a situação de cada um.",
     images: [
       "https://6c8fb3gvzm.ufs.sh/f/BhegMacQdV7x1JwkYRjIw03HKRYZmt27uqeOSX6cE5WylbMV",
       "https://utfs.io/f/BhegMacQdV7xNcxa3uiz7tOwskcNBrnaZFPo8AL0fDgSvGpx",
@@ -118,9 +118,9 @@ export const seedProjects = [
   {
     name: "TaskList",
     slug: "tasklist",
-    category: "Training web application",
+    category: "Aplicativo",
     description:
-      "O projeto é uma aplicação web desenvolvida com Next.js, que é um gerenciador de exercícios e treinos. Inclui recursos para autenticação de usuários, busca de exercícios, visualização de detalhes de exercícios e treinos, e integração com o banco de dados Prisma.",
+      "App para montar e acompanhar treinos de academia.",
     images: [
       "https://6c8fb3gvzm.ufs.sh/f/BhegMacQdV7xNqCWSbiz7tOwskcNBrnaZFPo8AL0fDgSvGpx",
       "https://utfs.io/f/25330adf-d6f9-42b6-bac8-eaae4d1215f7-1ri2lq.png",
@@ -144,9 +144,9 @@ export const seedProjects = [
   {
     name: "Cesto d'Amore",
     slug: "cesto-damore",
-    category: "e-commerce",
+    category: "Loja online",
     description:
-      "Aplicação Next de E-commerce Full-Stack. O projeto possui lógicas de customização individual e em tempo real para adição de fotos e todo o ecossistema para a personalização de itens de produtos. Também possui sistema de pagamento via Mercado Pago.",
+      "Loja de cestas para presente em que o cliente personaliza os itens com as próprias fotos.",
     images: [
       "https://6c8fb3gvzm.ufs.sh/f/BhegMacQdV7x9a5Gk0b8rad1PAiBsExV4SWYpmzJt0ykQcqe",
     ],

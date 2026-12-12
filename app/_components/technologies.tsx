@@ -15,35 +15,61 @@ import {
 
 interface ProjectTechnologiesProps {
   technologies: string[];
+  size?: "sm" | "md";
+  max?: number;
 }
 
-const technologyIcons: { [key: string]: ReactNode } = {
-  React: <ReactIcon height={20} width={20} />,
-  JavaScript: <JavaScriptIcon height={20} width={20} />,
-  TypeScript: <TypeScriptIcon height={20} width={20} />,
-  "Next.js": <NextJsIcon height={20} width={20} />,
-  Tailwind: <TailwindIcon height={20} width={20} />,
-  Prisma: <PrismaIcon height={20} width={20} />,
-  PostgreeSQL: <PostgreesIcon height={20} width={20} />,
-  Docker: <DockerIcon height={25} width={25} />,
-  NodeJs: <NodeJsIcon height={20} width={20} />,
-  Express: <ExpressIcon height={20} width={20} />,
-  Axios: <AxiosIcon height={20} width={20} />,
+const iconFor: Record<string, (size: number) => ReactNode> = {
+  React: (s) => <ReactIcon height={s} width={s} />,
+  JavaScript: (s) => <JavaScriptIcon height={s} width={s} />,
+  TypeScript: (s) => <TypeScriptIcon height={s} width={s} />,
+  "Next.js": (s) => <NextJsIcon height={s} width={s} />,
+  Tailwind: (s) => <TailwindIcon height={s} width={s} />,
+  Prisma: (s) => <PrismaIcon height={s} width={s} />,
+  PostgreeSQL: (s) => <PostgreesIcon height={s} width={s} />,
+  PostgreSQL: (s) => <PostgreesIcon height={s} width={s} />,
+  Docker: (s) => <DockerIcon height={s + 3} width={s + 3} />,
+  NodeJs: (s) => <NodeJsIcon height={s} width={s} />,
+  "Node.js": (s) => <NodeJsIcon height={s} width={s} />,
+  Express: (s) => <ExpressIcon height={s} width={s} />,
+  Axios: (s) => <AxiosIcon height={s} width={s} />,
 };
 
-const ProjectTechnologies = ({ technologies }: ProjectTechnologiesProps) => {
+const labelFor: Record<string, string> = {
+  PostgreeSQL: "PostgreSQL",
+  NodeJs: "Node.js",
+};
+
+export function techLabel(tech: string) {
+  return labelFor[tech] ?? tech;
+}
+
+const ProjectTechnologies = ({ technologies, size = "sm", max }: ProjectTechnologiesProps) => {
+  const shown = max ? technologies.slice(0, max) : technologies;
+  const rest = max ? technologies.length - shown.length : 0;
+  const iconSize = size === "sm" ? 14 : 18;
+  const chip =
+    size === "sm"
+      ? "gap-1.5 px-2.5 py-1 text-[12px]"
+      : "gap-2 px-3.5 py-2 text-sm";
+
   return (
-    <div className="flex flex-wrap gap-3">
-      {technologies.map((tech) => (
-        <div
+    <ul className="flex flex-wrap gap-1.5">
+      {shown.map((tech) => (
+        <li
           key={tech}
-          className="flex items-center bg-gray-800/70 px-3 py-2 rounded-lg border border-white/10 hover:border-white/20 transition-all duration-300"
+          className={`inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] font-medium text-paper/75 ${chip}`}
         >
-          <span className="mr-2">{technologyIcons[tech]}</span>
-          <span className="text-sm font-medium text-gray-200">{tech}</span>
-        </div>
+          {iconFor[tech] && <span className="flex shrink-0 items-center">{iconFor[tech](iconSize)}</span>}
+          {techLabel(tech)}
+        </li>
       ))}
-    </div>
+      {rest > 0 && (
+        <li className={`inline-flex items-center rounded-full border border-white/10 font-mono text-paper/45 ${chip}`}>
+          +{rest}
+        </li>
+      )}
+    </ul>
   );
 };
 

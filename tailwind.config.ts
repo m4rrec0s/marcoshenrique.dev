@@ -22,7 +22,13 @@ const config = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+      },
       colors: {
+        ink: "#0a0a0a",
+        paper: "#f2ece4",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -63,6 +69,10 @@ const config = {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
+        "scroll-cue": {
+          "0%": { transform: "translateY(-100%)" },
+          "60%, 100%": { transform: "translateY(100%)" },
+        },
         "infinite-scroll": {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-100%)" },
@@ -89,6 +99,7 @@ const config = {
         "accordion-up": "accordion-up 0.2s ease-out",
         meteor: "meteor 60s linear infinite",
         "infinite-scroll": "infinite-scroll 20s linear infinite",
+        "scroll-cue": "scroll-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite",
         "meteor-effect": "meteor 5s linear infinite",
       },
     },

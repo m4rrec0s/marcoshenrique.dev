@@ -1,26 +1,27 @@
-"use client";
-
-import HomeEntry from "./_components/home-entry";
-import HomeToAboutTransition from "./_components/home-to-about-transition";
+import HomeAbout from "./_components/home-about";
+import LaptopSection from "./_components/laptop-section";
 import ProjectsSection from "./_components/projects-section";
-import AboutPage from "./_components/about-page";
-import SkillsSection from "./_components/skills-section";
+import ExperienceSection from "./_components/experience-section";
 import ContactForm from "./_components/contact-form";
 import SiteHeader from "./_components/site-header";
+import FooterSection from "./_components/footer-section";
+import { getProjects, type Project } from "./_actions/projects";
 
-export default function Home() {
+export default async function Home() {
+  const response = await getProjects();
+  const projects: Project[] = response.success && response.data ? response.data : [];
+
   return (
-    <main className="w-full flex flex-col justify-center">
+    <>
       <SiteHeader />
-      <HomeEntry />
-      <HomeToAboutTransition />
-      <AboutPage />
-      <ProjectsSection />
-
-      <SkillsSection />
-      <section id="contact" className="w-full scroll-mt-24 pb-6">
+      <main id="main" className="relative w-full overflow-x-clip bg-ink">
+        <HomeAbout />
+        <LaptopSection />
+        <ProjectsSection projects={projects} />
+        <ExperienceSection />
         <ContactForm />
-      </section>
-    </main>
+      </main>
+      <FooterSection />
+    </>
   );
 }
